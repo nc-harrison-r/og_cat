@@ -2,7 +2,12 @@ from pg8000.native import Connection
 from dotenv import load_dotenv
 import os
 
-load_dotenv()
+TESTING = os.getenv('TESTING')
+
+if not TESTING:
+    load_dotenv('.env.dev')
+else:
+    load_dotenv('.env.test')
 
 
 def connect_to_db():
